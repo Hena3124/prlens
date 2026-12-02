@@ -34,7 +34,7 @@ npm install
 cp .env.example .env
 ```
 
-Edit `.env` and add your GitHub OAuth credentials:
+Edit `.env` and add your GitHub OAuth credentials. `.env.example` sets `PORT=5001`, which is where the frontend expects the API:
 ```env
 GITHUB_CLIENT_ID=your_client_id
 GITHUB_CLIENT_SECRET=your_client_secret
@@ -47,7 +47,7 @@ GITHUB_CLIENT_SECRET=your_client_secret
 3. Fill in:
    - **Application name**: PRLens Development
    - **Homepage URL**: `http://localhost:3000`
-   - **Authorization callback URL**: `http://localhost:5000/api/auth/github/callback`
+   - **Authorization callback URL**: `http://localhost:5001/api/auth/github/callback`
 4. Copy the Client ID and Client Secret to your `.env` file
 
 ## 🏃‍♂️ Running the Server
@@ -62,7 +62,7 @@ npm run dev
 npm start
 ```
 
-The server will start on `http://localhost:5000`
+The server will start on `http://localhost:5001` (or on 5000 if `PORT` is not set)
 
 ## 📡 API Endpoints
 
@@ -121,7 +121,7 @@ backend/
 
 Test health endpoint:
 ```bash
-curl http://localhost:5000/health
+curl http://localhost:5001/health
 ```
 
 ## 📝 Environment Variables

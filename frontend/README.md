@@ -7,16 +7,11 @@
 npm install --legacy-peer-deps
 ```
 
-2. **Create .env file:**
-```bash
-cp .env.example .env
-```
-
-Edit `.env` and make sure it has:
+2. **Check `.env`:** the committed `frontend/.env` points the app at the backend:
 ```
 REACT_APP_API_URL=http://localhost:5001
 ```
-(Change 5001 to 5000 if your backend uses port 5000)
+(Change 5001 if your backend runs on a different port.)
 
 3. **Start the development server:**
 ```bash

@@ -1,12 +1,20 @@
 # PRLens
 
-[![tests](https://github.com/Hena3124/prlens/actions/workflows/tests.yml/badge.svg)](https://github.com/Hena3124/prlens/actions/workflows/tests.yml)
+[![tests](https://github.com/Hena3124/prlens/actions/workflows/tests.yml/badge.svg)](https://github.com/Hena3124/prlens/actions/workflows/tests.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE) ![Node 18 | 20 | 22](https://img.shields.io/badge/node-18%20%7C%2020%20%7C%2022-339933?logo=node.js&logoColor=white) ![React](https://img.shields.io/badge/React-18-61DAFB?logo=react&logoColor=black)
 
 **See which open pull requests are most likely to cause trouble, and why, before they're merged.**
 
 PRLens signs in with your GitHub account, pulls the open pull requests for any repository you can access, and gives each one a 0–100 risk score. Every score comes with the factors behind it and specific next steps, like "Consider breaking this PR into smaller chunks" or "No reviewers assigned - add at least 2 reviewers". A merge-readiness indicator flags what's on track, what needs attention and what's gone stale. A repository analytics view shows how the team reviews code over time.
 
 > **Fix note (Nov 2026):** the first version scored pull requests straight from GitHub's *list* endpoint, which doesn't return lines changed, files changed or comment counts. Every pull request was therefore scored as maximum risk, and the analytics came out empty. PRLens now fetches each pull request in full before scoring it (6 requests at a time, cached until the pull request changes). The scorer also refuses incomplete data instead of guessing, and a regression test covers it.
+
+## Highlights
+
+- **Explainable 0–100 risk score** built from five weighted factors, each traceable to something visible on the pull request
+- **Refuses incomplete data** instead of guessing, with a regression test for the bug that once scored every pull request as maximum risk
+- **14 unit tests** run on every push with GitHub Actions on Node 18, 20 and 22
+- **OAuth token never goes in a URL:** single-use login codes that expire in 60 seconds, plus rate limiting
+- **Repository analytics:** merge rate, review coverage, time to merge and risk distribution
 
 ## How the risk score works
 
